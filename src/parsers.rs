@@ -128,7 +128,7 @@ fn named_to_reaction(
     named_reaction: NamedReaction,
     reactant_names: &FxHashMap<String, usize>,
 ) -> Reaction {
-    let mut inputs = SmallVec::new();
+    let mut inputs: SmallVec<[(usize, u64); 2]> = SmallVec::new();
     
     for (comp, count) in &named_reaction.inputs {
         let comp = *reactant_names.get(comp).unwrap_or_else(||panic!("Failed to parse the reaction: \"{named_reaction:?}\": The reactant \"{comp:?}\" is undefined!"));
